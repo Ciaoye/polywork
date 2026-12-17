@@ -20,19 +20,19 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build static site
-        run: npm run build:github
+      - name: Prepare waiting page
+        run: |
+          mkdir -p github-pages-waiting
+          cp cloudbase-web/waiting.html github-pages-waiting/index.html
+          for route in join host archive 1012 host/1012; do
+            mkdir -p "github-pages-waiting/$route"
+            cp cloudbase-web/waiting.html "github-pages-waiting/$route/index.html"
+          done
+          touch github-pages-waiting/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: github-pages-dist
+          path: github-pages-waiting
 
   deploy:
     environment:
